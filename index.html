@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sistem Bus ✿ Elza Arsya Putri</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font:500 16px/1.7 Quicksand,sans-serif;color:#7a3b57;background:#ffd3e4;overflow-x:hidden}
+.sl{position:relative;min-height:100vh;padding:120px 5vw 100px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.in{position:relative;z-index:1;width:min(1000px,100%)}
+.dc{position:absolute;opacity:.75;pointer-events:none;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(15deg)}}
+h2,h1{font-family:'Dancing Script',cursive;line-height:1;color:#e0679a;text-shadow:2px 2px 0 #fff}
+h2{font-size:clamp(40px,8vw,70px);margin-bottom:6px}h2 b{font-size:1.35em;color:#c9a227}
+.sub{margin-bottom:18px;font-weight:700}
+p{margin-bottom:10px}
+/* reveal */
+.rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.show{opacity:1;transform:none}
+/* nav */
+#nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(880px,92vw);display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 22px;border-radius:99px;background:rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid #fffc;box-shadow:0 8px 24px #e0679a33;transition:all .45s cubic-bezier(.2,.8,.2,1)}
+#nav.sm{width:min(560px,90vw);top:8px;padding:5px 8px 5px 16px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.lg{font:700 24px 'Dancing Script';color:#e0679a;transition:.4s}#nav.sm .lg{font-size:19px}
+#nav div{display:flex;gap:4px}
+#nav a,#tab a{color:#7a3b57;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px;transition:.3s}
+#nav a:hover,#nav a.on,#tab a.on{background:#f48fb1;color:#fff;transform:scale(1.06)}
+#nav.sm a{padding:5px 11px;font-size:13px}
+#tab{display:none;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:50;width:92vw;justify-content:space-around;padding:6px;border-radius:99px;background:rgba(255,255,255,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid #fff;box-shadow:0 8px 24px #e0679a44}
+#tab a{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:11px;padding:7px 10px}#tab a span{font-size:19px}
+@media(max-width:720px){#nav{width:auto;padding:6px 18px}#nav div{display:none}#tab{display:flex}.sl{padding:90px 4vw 110px}}
+/* cover */
+#home{background:repeating-linear-gradient(#fff4b8 0 24px,#ffe58a 24px 28px,#ffeedd 28px 48px)}
+#home:before{content:"";position:absolute;top:0;left:0;right:0;height:60px;background:radial-gradient(circle at 14px 0,#fff 12px,transparent 13px) 0 0/28px 26px repeat-x,linear-gradient(#ffc6dc,#ffd9e8)}
+#home h1{font-size:clamp(70px,16vw,150px);text-align:center;-webkit-text-stroke:2px #fff;paint-order:stroke fill}
+#home h1 i{font-style:normal;font-size:1.3em}.o{color:#a39a2c}.l{color:#b08fd6;display:block;margin-top:-.2em}
+.tag{text-align:center;font-weight:700;margin:10px 0 24px}
+.nm{margin:0 auto;width:min(420px,100%);background:rgba(255,255,255,.8);border:3px dashed #f48fb1;border-radius:26px;padding:18px 24px;box-shadow:0 10px 30px #e0679a33;transition:.3s;cursor:pointer}
+.nm:hover{transform:rotate(-2deg) scale(1.03)}.nm h3{font:700 26px 'Dancing Script';color:#e0679a;text-align:center}
+.nm dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}.nm dt{font-weight:700;color:#c9a227}
+.hint{text-align:center;margin-top:22px;animation:fl 2s infinite}
+/* slides bg */
+#intro{background:#fff3b8 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><text x='14' y='34' font-size='20' fill='%23f7b6cf'>★</text></svg>")}
+#t1{background:radial-gradient(#f9b5cf 3px,transparent 4px) 0 0/30px 30px,#fff3d6}
+#t2{background:radial-gradient(#fff2b0 3px,transparent 4px) 0 0/30px 30px,#ffc4dc}
+#t3{background:radial-gradient(#fff2b0 3px,transparent 4px) 0 0/30px 30px,#ffb9d4}
+#end{background:repeating-linear-gradient(#fffdf2 0 30px,#cfe3f5 30px 32px)}
+.paper{background:#fff;border-radius:18px;padding:26px;outline:3px dotted #f48fb1;outline-offset:-10px;box-shadow:0 10px 30px #e0679a33}
+.cork{background:radial-gradient(#b9814a 1.5px,transparent 2px) 0 0/9px 9px,#c8935a;border:12px solid #e8c28a;border-radius:10px;padding:26px;box-shadow:0 12px 30px #0003}
+.ns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.note{position:relative;background:#fff7a8;padding:22px 16px 14px;font-size:14.5px;border-radius:4px;box-shadow:3px 5px 10px #0003;cursor:pointer;transition:.3s;transform:rotate(var(--r,-1.5deg))}
+.note:nth-child(2n){background:#ffd1e3;--r:1.8deg}.note:nth-child(3n){background:#d5f0e4;--r:-.8deg}
+.note:before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:#e0445f;box-shadow:inset -3px -3px 0 #0003,0 3px 4px #0004}
+.note:hover{transform:rotate(0) translateY(-6px)}.note h4{color:#c2185b;margin-bottom:4px}
+.w{animation:wg .6s}@keyframes wg{20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(7deg) scale(1.08)}80%{transform:rotate(-3deg)}}
+.tw{overflow-x:auto;margin-top:22px;border-radius:16px;box-shadow:0 6px 18px #e0679a33;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{background:#f48fb1;color:#fff;padding:10px 12px;text-align:left}td{padding:9px 12px;border-bottom:2px dotted #f9c6da;vertical-align:top}tr:nth-child(even) td{background:#fff6fa}
+.cap{font:700 22px 'Dancing Script';color:#c2185b;margin-top:22px}
+ol.st{list-style:none;counter-reset:s;display:grid;gap:12px;margin:14px 0}
+ol.st li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:#fff8e1;border-radius:16px;border:2px solid #ffe08a;transition:.3s;cursor:pointer}
+ol.st li:before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:#f48fb1;color:#fff;display:grid;place-items:center;font-weight:700}
+ol.st li:hover{transform:translateX(8px);background:#fff0c2}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.card{background:#fffbe6;border:3px solid #fff;border-radius:20px;padding:18px;box-shadow:0 8px 20px #e0679a33}.card h4{font:700 26px 'Dancing Script';color:#e0679a}
+/* 3D */
+.pol{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.btn{font:700 14px Quicksand;border:0;border-radius:99px;padding:9px 18px;background:#fff;color:#c2185b;cursor:pointer;box-shadow:0 4px 0 #f48fb1;transition:.2s}
+.btn.on{background:#f48fb1;color:#fff}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #f48fb1}
+#stage{position:relative;height:430px;border-radius:24px;background:linear-gradient(#e9f7ff,#fff7e0);border:6px solid #fff;box-shadow:0 10px 30px #e0679a44;overflow:hidden;perspective:1100px;touch-action:pan-y;cursor:grab}
+#world{--rx:-38deg;--ry:-20deg;position:absolute;left:50%;top:56%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc,1))}
+#world .c,#pl{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.c b{position:absolute;left:0;top:0;border-radius:3px;box-shadow:inset 0 0 0 1px #fff8}
+.s1{filter:brightness(.92)}.s2{filter:brightness(.78)}.s3{filter:brightness(.85)}
+#pl{width:580px;height:420px;margin:-210px 0 0 -290px;transform:rotateX(90deg);background:linear-gradient(#fff3 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,#fff3 1px,transparent 1px) 0 0/20px 20px,#9fdcc6;border:8px solid #fff;border-radius:14px}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;border:2px solid #fff;border-radius:99px;background:#e0679a;color:#fff;font:700 11px Quicksand;padding:3px 10px;cursor:pointer;box-shadow:0 3px 8px #0003}
+.lb:hover{background:#c2185b}
+#inf{margin-top:12px;background:#fff;border-radius:18px;padding:12px 18px;border:2px dashed #f48fb1;min-height:70px}#inf b{color:#c2185b}
+/* end */
+#end h2{font-size:clamp(60px,14vw,120px)}.hr{display:inline-block;animation:hb 1.2s infinite;color:#f48fb1}@keyframes hb{50%{transform:scale(1.25)}}
+.bu{position:fixed;pointer-events:none;z-index:99;font-size:20px;animation:bu .9s forwards}
+@keyframes bu{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style></head><body>
+<nav id="nav"><span class="lg">✿ Sistem Bus</span><div><a href="#home">Beranda</a><a href="#intro">Pengantar</a><a href="#t1">Faktor</a><a href="#t2">DMA</a><a href="#t3">Bus Jamak</a></div></nav>
+<nav id="tab"><a href="#home"><span>⌂</span>Beranda</a><a href="#intro"><span>☁</span>Pengantar</a><a href="#t1"><span>★</span>Faktor</a><a href="#t2"><span>⚡</span>DMA</a><a href="#t3"><span>❖</span>Bus Jamak</a></nav>
+
+<section class="sl" id="home"><div class="in">
+<h1 class="rv"><span class="o"><i>S</i>istem</span><span class="l"><i>B</i>us</span></h1>
+<p class="tag rv">Arsitektur &amp; Organisasi Komputer ♡ Tugas Blog Pribadi</p>
+<div class="nm rv"><h3>✿ Penulis ✿</h3><dl><dt>Nama</dt><dd>Elza Arsya Putri</dd><dt>NIM</dt><dd>8020250092</dd><dt>Kelas</dt><dd>01PT3</dd></dl></div>
+<p class="hint rv">scroll ya ↓ ★</p></div></section>
+
+<section class="sl" id="intro"><div class="in">
+<h2 class="rv"><b>A</b>pa itu Sistem Bus?</h2>
+<div class="paper rv"><p>Sistem bus adalah kumpulan jalur penghubung yang dipakai CPU, memori, dan perangkat I/O untuk saling bertukar informasi. Bayangkan jalan raya sebuah kota: komponen komputer adalah gedung-gedungnya, dan bus adalah jalannya. Jalan yang lebar dan lancar membuat kendaraan (data) sampai lebih cepat. Itu sebabnya kinerja bus sangat menentukan kecepatan seluruh komputer.</p>
+<p>Sebuah sistem bus tersusun dari tiga kelompok jalur dengan tugas berbeda:</p>
+<div class="tw"><table><tr><th>Jenis bus</th><th>Fungsi</th><th>Arah</th><th>Contoh</th></tr>
+<tr><td>Bus data</td><td>Membawa data dan instruksi yang dipindahkan.</td><td>Dua arah</td><td>Lebar 8/16/32/64 bit = jumlah bit yang dikirim sekaligus.</td></tr>
+<tr><td>Bus alamat</td><td>Menunjuk lokasi memori atau port I/O yang dituju.</td><td>Satu arah (dari CPU)</td><td>32 jalur → 2³² alamat = 4 GB memori.</td></tr>
+<tr><td>Bus kontrol</td><td>Membawa perintah dan pengatur waktu agar semua komponen serempak.</td><td>Dua arah</td><td>Memory Read/Write, Interrupt, Clock, Bus Request/Grant.</td></tr></table></div></div></div></section>
+
+<section class="sl" id="t1"><div class="in">
+<h2 class="rv"><b>1.</b> Faktor yang Memengaruhi Kinerja Bus</h2>
+<p class="sub rv">Klik kertas catatan untuk memberi semangat ★</p>
+<div class="cork rv"><div class="ns">
+<div class="note"><h4>① Lebar bus</h4>Jumlah jalur paralel. Bus data 64 bit mengirim 8 byte per siklus, dua kali lipat bus 32 bit. Bus alamat yang lebar juga memperbesar kapasitas memori yang bisa dialamati.</div>
+<div class="note"><h4>② Kecepatan clock</h4>Jumlah siklus per detik (Hz). Semakin tinggi, semakin banyak transfer per detik. Namun ada batasnya: panas, interferensi sinyal, dan sulitnya menjaga semua perangkat tetap serempak.</div>
+<div class="note"><h4>③ Bandwidth</h4>Hasil lebar × frekuensi. Contoh: bus 64 bit (8 byte) pada 100 MHz = 8 × 100 juta = 800 MB/s. Ini ukuran "kapasitas jalan" yang paling sering dipakai.</div>
+<div class="note"><h4>④ Arbitrasi</h4>Jika CPU dan modul DMA ingin memakai bus bersamaan, harus ada aturan siapa dulu. Arbitrasi yang lambat atau tidak adil membuat perangkat menganggur menunggu giliran.</div>
+<div class="note"><h4>⑤ Jumlah perangkat &amp; panjang bus</h4>Semakin banyak perangkat dan semakin panjang kabel, semakin besar beban listrik dan waktu rambat sinyal. Akibatnya clock harus diturunkan. Solusinya: bus dibuat bertingkat (hierarki).</div>
+<div class="note"><h4>⑥ Jenis transfer</h4>Transfer blok mengirim banyak data setelah satu alamat saja, jadi lebih hemat siklus dibanding mengirim alamat berulang untuk tiap data.</div></div></div>
+<div class="tw rv"><table><tr><th>Aspek desain</th><th>Pilihan A</th><th>Pilihan B</th><th>Dampak ke kinerja</th></tr>
+<tr><td>Pewaktuan</td><td><b>Sinkron</b>: diatur satu clock bersama.</td><td><b>Asinkron</b>: pakai handshake (request–acknowledge).</td><td>Sinkron lebih sederhana dan cepat, tetapi harus mengikuti perangkat paling lambat. Asinkron fleksibel untuk perangkat campuran, tetapi ada waktu tunggu.</td></tr>
+<tr><td>Jalur</td><td><b>Dedicated</b>: alamat dan data punya jalur sendiri.</td><td><b>Multiplexed</b>: berbagi jalur yang sama.</td><td>Dedicated lebih cepat tetapi butuh banyak kabel. Multiplexed hemat pin tetapi menambah waktu dan rangkaian.</td></tr>
+<tr><td>Arbitrasi</td><td><b>Terpusat</b>: satu arbiter.</td><td><b>Terdistribusi</b>: tiap modul punya logika.</td><td>Terpusat mudah tetapi arbiter bisa jadi titik gagal. Terdistribusi lebih rumit tetapi lebih andal.</td></tr></table></div></div></section>
+
+<section class="sl" id="t2"><div class="in">
+<h2 class="rv"><b>2.</b> DMA Meningkatkan Kinerja Bus</h2>
+<div class="paper rv"><p><b>Masalahnya:</b> pada I/O terprogram atau berbasis interrupt, setiap byte dari perangkat harus lewat CPU dulu baru ke memori. Data melewati bus dua kali (perangkat → CPU → memori), dan CPU sibuk jadi "kurir". Untuk berkas besar, ini sangat boros.</p>
+<p><b>Solusi DMA (Direct Memory Access):</b> sebuah modul khusus, DMA controller, memindahkan data langsung antara perangkat dan memori tanpa melalui CPU. Ia punya register alamat memori, jumlah data, arah transfer, dan alamat perangkat. Alurnya:</p>
+<ol class="st"><li>CPU memprogram DMAC: perintah baca/tulis, alamat perangkat, alamat awal memori, dan jumlah data. Setelah itu CPU kembali mengerjakan tugas lain.</li>
+<li>DMAC meminta penguasaan bus (Bus Request / HOLD).</li><li>CPU melepas bus dan memberi izin (Bus Grant / HLDA).</li>
+<li>DMAC memindahkan data langsung perangkat ↔ memori; setiap kata, alamat bertambah dan hitungan berkurang sampai nol.</li>
+<li>Selesai, DMAC mengirim satu interrupt ke CPU sebagai pemberitahuan.</li></ol>
+<p><b>Kenapa kinerja naik?</b> (a) CPU bebas selama transfer, bukan menunggu. (b) Data lewat bus sekali, bukan dua kali. (c) Tidak ada overhead instruksi dan interrupt untuk tiap byte, hanya satu interrupt di akhir. (d) Transfer blok besar (disk, jaringan) berjalan pada kecepatan bus.</p></div>
+<div class="tw rv"><table><tr><th>Metode I/O</th><th>Pemindah data</th><th>Keterlibatan CPU</th><th>Cocok untuk</th></tr>
+<tr><td>I/O terprogram</td><td>CPU</td><td>Penuh, menunggu terus (polling)</td><td>Data kecil, sistem sederhana</td></tr>
+<tr><td>Berbasis interrupt</td><td>CPU, setelah interrupt</td><td>Sebagian, tiap kata</td><td>Perangkat lambat</td></tr>
+<tr><td>DMA</td><td>DMAC</td><td>Hanya di awal dan akhir</td><td>Blok besar (disk, jaringan)</td></tr></table></div>
+<div class="tw rv"><table><tr><th>Mode DMA</th><th>Cara kerja</th><th>Efek</th></tr>
+<tr><td>Burst</td><td>DMAC menguasai bus sampai satu blok selesai.</td><td>Paling cepat, tetapi CPU tertahan sementara.</td></tr>
+<tr><td>Cycle stealing</td><td>DMAC "mencuri" satu siklus bus per kata lalu mengembalikannya.</td><td>Seimbang; CPU hanya melambat sedikit.</td></tr>
+<tr><td>Transparent</td><td>Transfer hanya saat CPU tidak memakai bus.</td><td>CPU tidak terganggu, tetapi transfer lebih lambat.</td></tr></table></div></div></section>
+
+<section class="sl" id="t3"><div class="in">
+<h2 class="rv"><b>3.</b> Arsitektur Bus Jamak</h2>
+<p class="sub rv">Putar dengan menggeser, lalu klik label komponen ❖</p>
+<div class="pol rv"><button class="btn on" id="bT">Bus Jamak Tradisional</button><button class="btn" id="bH">Bus Jamak Kinerja Tinggi</button><button class="btn" id="bA">⏯ Putar otomatis</button><button class="btn" id="bR">↺ Reset</button></div>
+<div id="stage" class="rv"><div id="world"><div id="pl"></div></div></div>
+<div id="inf" class="rv"><b>Petunjuk:</b> klik label di papan 3D untuk membaca fungsi tiap komponen.</div>
+<div class="two">
+<div class="card rv"><h4>Bus jamak tradisional</h4><p>CPU dan cache dihubungkan oleh <b>local bus</b>. Cache juga tersambung ke <b>system bus</b> tempat memori utama berada. Perangkat I/O tidak menempel langsung ke system bus, melainkan lewat <b>antarmuka ekspansi</b> ke <b>expansion bus</b>.</p><p>Tujuannya memisahkan lalu lintas: I/O yang lambat tidak mengganggu jalur CPU–memori, dan CPU bisa tetap bekerja dari cache sementara system bus dipakai transfer lain. Kelemahannya, ketika perangkat cepat (grafis, jaringan) bertambah, system bus dan expansion bus mudah menjadi bottleneck.</p></div>
+<div class="card rv"><h4>Bus jamak kinerja tinggi</h4><p>Ditambah satu bus lagi: <b>high-speed bus</b>. CPU tersambung ke <b>cache/bridge</b> lewat local bus; bridge menghubungkan ke memori lewat system bus dan ke high-speed bus. Perangkat cepat (grafis, video, LAN, SCSI, FireWire) dipasang di high-speed bus, dekat dengan CPU.</p><p>Perangkat lambat (serial, modem) tetap lewat antarmuka ekspansi ke expansion bus. Keuntungannya: perangkat cepat tidak melewati system bus, bridge menyangga perbedaan kecepatan, dan bila prosesor diganti cukup bridge yang disesuaikan.</p></div></div>
+<div class="tw rv"><table><tr><th>Aspek</th><th>Tradisional</th><th>Kinerja tinggi</th></tr>
+<tr><td>Bus</td><td>Local, system, expansion</td><td>Local, system, high-speed, expansion</td></tr>
+<tr><td>Perangkat cepat</td><td>Lewat bus ekspansi, cepat padat</td><td>Langsung di high-speed bus dekat CPU</td></tr>
+<tr><td>Penyangga (buffer)</td><td>Cache dan antarmuka ekspansi</td><td>Cache/bridge mengatur beda kecepatan</td></tr>
+<tr><td>Risiko macet</td><td>Lebih tinggi</td><td>Lebih rendah</td></tr>
+<tr><td>Cocok untuk</td><td>Sistem sederhana atau lama</td><td>Sistem modern dengan I/O cepat</td></tr></table></div></div></section>
+
+<section class="sl" id="end"><div class="in" style="text-align:center">
+<div class="paper rv" style="text-align:left"><h2 style="font-size:46px">Kesimpulan</h2><p>Kinerja sistem bus ditentukan oleh lebar, clock, bandwidth, pewaktuan, arbitrasi, dan panjang bus. DMA meningkatkan kinerja karena memindahkan data tanpa menyibukkan CPU. Bus jamak memisahkan lalu lintas cepat dan lambat, dan versi kinerja tinggi menambah high-speed bus agar perangkat cepat tidak macet.</p></div>
+<h2 class="rv" style="margin-top:30px"><b>T</b>hank <span class="hr">♡</span> You</h2><p class="rv">Elza Arsya Putri · 8020250092 · 01PT3</p></div></section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sy=['★','✿','♡','✦','❀','☁','✧'],cl=['#f48fb1','#f7c948','#b39ddb','#81c7b8','#ff9ec0'];
+$$('.sl').forEach(s=>{for(let i=0;i<14;i++){const e=document.createElement('i');e.className='dc';e.textContent=sy[i%7];e.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*92}%;color:${cl[i%5]};font-size:${14+Math.random()*24}px;animation-delay:${Math.random()*4}s`;s.prepend(e)}});
+$$('.sl').forEach(s=>s.querySelectorAll('.rv').forEach((e,i)=>e.style.transitionDelay=i*.07+'s'));
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting)$$('#nav a,#tab a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')=='#'+x.target.id))}),{threshold:.5});$$('.sl').forEach(s=>so.observe(s));
+const nv=$('#nav');addEventListener('scroll',()=>nv.classList.toggle('sm',scrollY>40),{passive:true});
+document.addEventListener('click',e=>{for(let i=0;i<8;i++){const b=document.createElement('i');b.className='bu';b.textContent=sy[i%7];b.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;color:${cl[i%5]};--x:${Math.cos(i*.8)*70}px;--y:${Math.sin(i*.8)*70}px`;document.body.append(b);setTimeout(()=>b.remove(),900)}
+const n=e.target.closest('.note,.nm');if(n){n.classList.remove('w');void n.offsetWidth;n.classList.add('w')}});
+/* 3D */
+const C={cpu:'#f48fb1',ca:'#ffd166',me:'#7fd1b9',if:'#b39ddb',io:'#8ec5f2',lb:'#ff6f9f',sb:'#f2a93b',hb:'#35b891',eb:'#8a70d6'};
+const IO='Perangkat I/O. ';
+const T=[['cpu',-190,-110,60,60,36,'CPU','Otak komputer. Terhubung langsung ke cache lewat local bus yang pendek dan cepat.'],
+['ca',-60,-110,60,60,26,'Cache','Memori kecil yang sangat cepat. Menyimpan data yang sering dipakai sehingga CPU jarang membebani system bus.'],
+['me',110,-110,70,60,26,'Memori Utama','RAM. Terhubung ke system bus; lebih lambat dari cache tetapi berkapasitas besar.'],
+['lb',-125,-110,70,8,5,'Local bus','Bus pendek dan cepat antara CPU dan cache.'],
+['sb',-60,-55,8,52,5],['sb',110,-55,8,52,5],
+['sb',55,-25,290,8,5,'System bus','Bus utama pembawa data, alamat, dan kontrol antara cache, memori utama, dan antarmuka ekspansi.'],
+['sb',150,-1,8,42,5],
+['if',150,40,64,40,24,'Antarmuka Ekspansi','Penghubung dan penyangga antara system bus dan expansion bus, sehingga I/O lambat tidak membebani system bus.'],
+['eb',150,78,8,36,5],
+['eb',20,100,360,8,5,'Expansion bus','Bus lebih lambat untuk perangkat I/O seperti SCSI, LAN, modem, dan serial.']];
+[[-130,'SCSI','Pengendali disk dan perangkat penyimpanan.'],[-40,'LAN','Kartu jaringan untuk koneksi antarkomputer.'],[50,'Modem','Penghubung jalur telepon; kecepatannya rendah.'],[140,'Serial','Port serial untuk perangkat lambat seperti mouse.']].forEach(([x,n,i])=>T.push(['eb',x,122,8,36,5],['io',x,160,64,40,22,n,i]));
+const H=[['cpu',-200,-120,60,60,36,'CPU','Prosesor. Tersambung ke cache/bridge lewat local bus.'],
+['ca',-70,-120,66,60,28,'Cache / Bridge','Cache sekaligus bridge: menjadi pusat lalu lintas ke memori, high-speed bus, dan menyangga beda kecepatan.'],
+['lb',-136,-120,67,8,5,'Local bus','Bus cepat antara CPU dan cache/bridge.'],
+['me',120,-120,70,60,26,'Memori Utama','RAM, dihubungkan ke bridge lewat system bus.'],
+['sb',24,-120,122,8,5,'System bus','Bus antara cache/bridge dan memori utama, kini bebas dari beban perangkat cepat.'],
+['hb',-70,-57,8,66,5],['hb',0,-20,400,8,5,'High-speed bus','Bus berkecepatan tinggi di dekat CPU untuk perangkat yang butuh bandwidth besar.']];
+[[-190,'Grafis','Kartu grafis, sangat haus bandwidth.'],[-120,'Video','Pengolah video, butuh transfer stabil dan cepat.'],[-50,'LAN','Jaringan cepat (misalnya Gigabit).'],[20,'SCSI','Pengendali penyimpanan cepat.'],[90,'FireWire','Antarmuka serial berkecepatan tinggi untuk kamera dan disk eksternal.']].forEach(([x,n,i])=>H.push(['hb',x,2,8,36,5],['io',x,40,56,40,22,n,i]));
+H.push(['hb',160,2,8,36,5],['if',160,40,56,40,24,'Antarmuka Ekspansi','Menyambungkan high-speed bus ke expansion bus untuk perangkat lambat.'],['eb',160,88,8,56,5],['eb',150,120,170,8,5,'Expansion bus','Bus lambat untuk serial, modem, dan sejenisnya.'],['eb',110,137,8,26,5],['eb',200,137,8,26,5],['io',110,170,56,40,22,'Serial','Port serial, perangkat lambat.'],['io',200,170,56,40,22,'Modem','Modem, perangkat lambat.']);
+const W=$('#world'),st=$('#stage');let rx=-38,ry=-20,auto=true,drag=0,moved=0,px,py,mode='T';
+const set=()=>{W.style.setProperty('--rx',rx+'deg');W.style.setProperty('--ry',ry+'deg')};
+function build(m){mode=m;$$('#world .c,#world .lb').forEach(e=>e.remove());
+(m=='T'?T:H).forEach(([k,x,z,w,d,h,lb,inf])=>{z-=20;const col=C[k],c=document.createElement('div');c.className='c';c.style.transform=`translate3d(${x}px,${-h/2}px,${z}px)`;
+const f=(n,a,b,t)=>`<b class="${n}" style="width:${a}px;height:${b}px;margin:${-b/2}px 0 0 ${-a/2}px;transform:${t};background:${col}"></b>`;
+c.innerHTML=f('t',w,d,`translateY(${-h/2}px) rotateX(90deg)`)+f('s1',w,h,`translateZ(${d/2}px)`)+f('s2',w,h,`translateZ(${-d/2}px)`)+f('s3',d,h,`rotateY(90deg) translateZ(${w/2}px)`)+f('s3',d,h,`rotateY(-90deg) translateZ(${w/2}px)`);W.append(c);
+if(lb){const l=document.createElement('button');l.className='lb';l.textContent=lb;l.style.transform=`translate3d(${x}px,${-h-16}px,${z}px) rotateY(calc(var(--ry)*-1)) rotateX(calc(var(--rx)*-1)) translate(-50%,-50%)`;l.onclick=()=>{if(!moved)$('#inf').innerHTML=`<b>${lb}</b> — ${inf}`};W.append(l)}});
+$('#bT').classList.toggle('on',m=='T');$('#bH').classList.toggle('on',m=='H')}
+const rs=()=>{W.style.setProperty('--sc',Math.min(1,st.clientWidth/640))};addEventListener('resize',rs);rs();
+st.addEventListener('pointerdown',e=>{drag=1;moved=0;px=e.clientX;py=e.clientY;auto=false;st.style.cursor='grabbing'});
+addEventListener('pointerup',()=>{drag=0;st.style.cursor='grab'});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)+Math.abs(dy)>4)moved=1;ry+=dx*.5;rx=Math.max(-80,Math.min(-10,rx+dy*.3));px=e.clientX;py=e.clientY;set()});
+(function loop(){if(auto&&!drag){ry+=.18;set()}requestAnimationFrame(loop)})();
+$('#bT').onclick=()=>build('T');$('#bH').onclick=()=>build('H');$('#bA').onclick=()=>auto=!auto;$('#bR').onclick=()=>{rx=-38;ry=-20;set()};
+build('T');set();
+</script></body></html>
